@@ -90,6 +90,14 @@ public class damagetester : MonoBehaviour
         }
       
     }
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Projectile"))
+        {
+            enemyhealth -= 10;
+            Debug.Log("yo -10");
+        }
+     }
     void damagemech()
     {
         if (isInHitDetector == true && PlayerController.shooting == true)

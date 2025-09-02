@@ -7,11 +7,15 @@ using UnityEngine.SceneManagement;
 
 
 
+
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] private float shakeFrequency = 25f;
+    [SerializeField] private int boostforce = 13;
+    public static bool stage2 = true;
     public static bool pdeath = false;
     [Header("Movement Settings")]
-    [SerializeField] private float moveSpeed = 4f;
+    [SerializeField] private float moveSpeed = 5.3f;
 
     HomingProjectile turrentcontroller;
 
@@ -49,6 +53,9 @@ public class PlayerController : MonoBehaviour
     private bool applied1 = false;
     private bool applied2 = false;
 
+    private bool boostkey = false;
+    [SerializeField] private float frequency = 40f;
+
 
     private void Awake()
     {
@@ -63,6 +70,10 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
         {
             jumpkey = true;
+        }
+        if (Input.GetMouseButton(1))
+        {
+            boostkey = true;
         }
         isshooting();
         fromturrent();
@@ -108,18 +119,30 @@ public class PlayerController : MonoBehaviour
 
         HandleMovement();
 
+
         if (!isgrounded)
         {
             return;
         }
-        if (jumpkey)
+        if (stamina >= 10)
         {
-            GetComponent<Rigidbody>().AddForce(Vector3.up * jforce, ForceMode.VelocityChange);
-            stamina -= 10;
-            jumpkey = false;
-        }
+             if (jumpkey)
+            {
+                GetComponent<Rigidbody>().AddForce(Vector3.up * jforce, ForceMode.VelocityChange);
+                stamina -= 10;
+                jumpkey = false;
+            }
         issprinting = false;
+        {
 
+        }
+        if (boostkey)
+        {
+            boost();
+        }
+
+        }
+       
 
     }
     private void HandleMouseLook()
@@ -141,6 +164,7 @@ public class PlayerController : MonoBehaviour
 
         Vector3 move = transform.right * moveX + transform.forward * moveZ;
         rb.MovePosition(rb.position + move * moveSpeed * sprint * Time.fixedDeltaTime);
+        //rb.linearVelocity = move * moveSpeed * sprint;
     }
     private void OnCollisionEnter(Collision collision)
     {
@@ -202,14 +226,14 @@ public class PlayerController : MonoBehaviour
 
         while (elapsed < shakeDuration)
         {
-            float x = Random.Range(-1f, 1f) * shakeMagnitude;
-            float y = Random.Range(-1f, 1f) * shakeMagnitude;
+            float x = Random.Range(-1f, 1f) * shakeMagnitude*3;
+            float y = Random.Range(-1f, 1f) * shakeMagnitude*3;
 
             cameraTransform.transform.localPosition = originalPos + new Vector3(x, y, 0f);
 
             elapsed += Time.deltaTime;
 
-            yield return null;
+            yield return new WaitForSeconds(1f / frequency); 
         }
 
         cameraTransform.transform.localPosition = originalPos;
@@ -231,17 +255,23 @@ public class PlayerController : MonoBehaviour
     }
     void playerdeath()
     {
-        if (playerhealth <= 0 && !pdeath)
+        if (playerhealth <= 0)
 
         {
+            playerhealth = 100;
             SceneManager.LoadScene("mainmenu");
-            pdeath = true;
+
+
 
 
         }
     }
-    
-    
+    void boost()
+    {
+        GetComponent<Rigidbody>().AddForce(transform.forward * boostforce, ForceMode.VelocityChange);
+        boostkey = false;
+        stamina -= 20;
+    }
 
     
 

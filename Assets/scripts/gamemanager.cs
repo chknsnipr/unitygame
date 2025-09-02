@@ -9,8 +9,10 @@ public class gamemanager : MonoBehaviour
         Cursor.visible = true; 
     } public void PlayGame()
     {
-       
-        SceneManager.LoadScene("SampleScene"); 
+
+        SceneManager.LoadScene("stage2");
+        PlayerController.playerhealth = 100;
+        PlayerController.gundamage = 15;
     }
 
     public void QuitGame()

@@ -41,7 +41,7 @@ public class damagepack : MonoBehaviour
     }
     private void applybuff()
     {
-        PlayerController.gundamage += 11;
+        PlayerController.gundamage += 8;
         Destroy(gameObject);
     
     }

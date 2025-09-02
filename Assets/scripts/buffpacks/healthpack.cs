@@ -42,7 +42,7 @@ public class itembehaviour : MonoBehaviour
     }
     private void applybuff()
     {
-        PlayerController.playerhealth += 30;
+        PlayerController.playerhealth += 25;
         Destroy(gameObject);
     
     }
